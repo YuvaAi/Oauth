@@ -811,7 +811,7 @@ async function createAdCreativeStep(accessToken, adAccountId, adSetId, pageId, c
         pageId,
         imageHash,
         adText: ((_f = campaignData.adText) === null || _f === void 0 ? void 0 : _f.substring(0, 50)) + '...',
-        link: process.env.WEBSITE_URL || 'https://marketmate-101.web.app'
+        link: process.env.WEBSITE_URL || process.env.VITE_APP_URL
     });
     const requestBody = {
         name: `Creative for Ad Set ${adSetId}`,
@@ -820,7 +820,7 @@ async function createAdCreativeStep(accessToken, adAccountId, adSetId, pageId, c
             link_data: {
                 message: campaignData.adText || 'Check out our amazing product!',
                 image_hash: imageHash,
-                link: process.env.WEBSITE_URL || 'https://marketmate-101.web.app'
+                link: process.env.WEBSITE_URL || process.env.VITE_APP_URL
             }
         },
         access_token: accessToken

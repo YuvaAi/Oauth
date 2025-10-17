@@ -735,7 +735,7 @@ export async function createAdCreative(
         link_data: {
           message: adText,
           image_hash: imageHash,
-          link: import.meta.env.VITE_REACT_APP_WEBSITE_URL || 'https://marketmate-101.web.app'
+          link: import.meta.env.VITE_REACT_APP_WEBSITE_URL || window.location.origin
         }
       },
       access_token: credentials.accessToken

@@ -49,7 +49,7 @@ export async function publishToLinkedIn(
     });
 
     // Use backend Firebase function to avoid CORS issues
-    const response = await fetch('https://us-central1-marketmate-101.cloudfunctions.net/publishLinkedInPost', {
+    const response = await fetch(import.meta.env.VITE_LINKEDIN_PUBLISH_FUNCTION_URL || 'https://us-central1-marketmate-101.cloudfunctions.net/publishLinkedInPost', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

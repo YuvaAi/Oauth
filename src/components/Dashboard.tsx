@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, BarChart3, Settings, Mail, Facebook, Instagram, Linkedin, Shield, Target, Activity, Clock, Zap, Globe, Sparkles, Award, Lock, Sun, Moon } from 'lucide-react';
+import { LogOut, BarChart3, Settings, Mail, Facebook, Instagram, Linkedin, Shield, Target, Activity, Clock, Zap, Globe, Sparkles, Award, Lock, Sun, Moon, Search } from 'lucide-react';
 import AnalyticsTab from './AnalyticsTab';
 import SocialMediaDebugger from './SocialMediaDebugger';
+import InstagramPermissionGuide from './InstagramPermissionGuide';
 import HistoryTab from './HistoryTab';
 import ServiceLogos from './ServiceLogos';
 import CredentialVault from './CredentialVault';
@@ -10,6 +11,7 @@ import OAuthSidebar from './OAuthSidebar';
 import FacebookAdGenerator from './FacebookAdGenerator';
 import ContentPromptBar from './ContentPromptBar';
 import ContentPreviewAndPublish from './ContentPreviewAndPublish';
+import { SEOAnalysis } from './SEO/SEOAnalysis';
 import { useAuth } from '../Contexts/AuthContext';
 import { useTheme } from '../Contexts/ThemeContext';
 import { logOut } from '../firebase/auth';
@@ -35,7 +37,7 @@ const Dashboard: React.FC = () => {
     navigate('/credential-vault');
   };
 
-  const [activeTab, setActiveTab] = useState<'main' | 'ads' | 'analytics' | 'history' | 'debug' | 'vault'>('main');
+  const [activeTab, setActiveTab] = useState<'main' | 'ads' | 'seo' | 'analytics' | 'history' | 'debug' | 'vault' | 'instagram'>('main');
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-300">
@@ -100,6 +102,14 @@ const Dashboard: React.FC = () => {
               <Target className="w-6 h-6" />
               <span>Ads</span>
             </button>
+            <button aria-label="SEO Analysis"
+              onClick={() => setActiveTab('seo')}
+              className={`px-8 py-4 rounded-xl text-lg font-medium border flex items-center space-x-3 transition-all duration-250 min-w-[160px] shadow-lg hover:shadow-xl backdrop-blur-sm bg-white/80 dark:bg-gray-800/80 border-gray-200 dark:border-gray-600 ${activeTab === 'seo' ? 'bg-primary/10 border-primary dark:border-primary shadow-primary/20 text-primary dark:text-primary' : 'text-text-secondary dark:text-gray-300 hover:bg-white/90 dark:hover:bg-gray-700/80 border-gray-300 dark:border-gray-500 hover:shadow-lg'}`}
+              title="Analyze keywords, traffic, and site SEO health"
+            >
+              <Search className="w-6 h-6" />
+              <span>SEO Analysis</span>
+            </button>
             <button aria-label="Analytics"
               onClick={() => setActiveTab('analytics')}
               className={`px-8 py-4 rounded-xl text-lg font-medium border flex items-center space-x-3 transition-all duration-250 min-w-[160px] shadow-lg hover:shadow-xl backdrop-blur-sm bg-white/80 dark:bg-gray-800/80 border-gray-200 dark:border-gray-600 ${activeTab === 'analytics' ? 'bg-primary/10 border-primary dark:border-primary shadow-primary/20 text-primary dark:text-primary' : 'text-text-secondary dark:text-gray-300 hover:bg-white/90 dark:hover:bg-gray-700/80 border-gray-300 dark:border-gray-500 hover:shadow-lg'}`}
@@ -120,6 +130,13 @@ const Dashboard: React.FC = () => {
             >
               <Zap className="w-6 h-6" />
               <span>Debug</span>
+            </button>
+            <button aria-label="Instagram"
+              onClick={() => setActiveTab('instagram')}
+              className={`px-8 py-4 rounded-xl text-lg font-medium border flex items-center space-x-3 transition-all duration-250 min-w-[160px] shadow-lg hover:shadow-xl backdrop-blur-sm bg-white/80 dark:bg-gray-800/80 border-gray-200 dark:border-gray-600 ${activeTab === 'instagram' ? 'bg-primary/10 border-primary dark:border-primary shadow-primary/20 text-primary dark:text-primary' : 'text-text-secondary dark:text-gray-300 hover:bg-white/90 dark:hover:bg-gray-700/80 border-gray-300 dark:border-gray-500 hover:shadow-lg'}`}
+            >
+              <Instagram className="w-6 h-6" />
+              <span>Instagram</span>
             </button>
             <button aria-label="Vault"
               onClick={() => setActiveTab('vault')}
@@ -183,6 +200,12 @@ const Dashboard: React.FC = () => {
               </div>
             )}
 
+            {activeTab === 'seo' && (
+              <div className="animate-fade-in">
+                <SEOAnalysis />
+              </div>
+            )}
+
             {activeTab === 'analytics' && (
               <GlassPanel variant="accent" className="animate-fade-in">
                 <div className="glass-panel-content">
@@ -209,6 +232,12 @@ const Dashboard: React.FC = () => {
                   <SocialMediaDebugger />
                 </div>
               </GlassPanel>
+            )}
+
+            {activeTab === 'instagram' && (
+              <div className="mt-6">
+                <InstagramPermissionGuide />
+              </div>
             )}
 
             {activeTab === 'vault' && (

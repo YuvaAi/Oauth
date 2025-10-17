@@ -72,7 +72,7 @@ export class FacebookOAuth {
   static async handleCallback(code: string, userId: string): Promise<FacebookOAuthResponse> {
     try {
       // Use Firebase function to exchange code for access token (avoids CORS)
-      const response = await fetch('https://us-central1-marketmate-101.cloudfunctions.net/exchangeFacebookCode', {
+      const response = await fetch(import.meta.env.VITE_FACEBOOK_OAUTH_FUNCTION_URL || 'https://us-central1-marketmate-101.cloudfunctions.net/exchangeFacebookCode', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -134,7 +134,7 @@ export class LinkedInOAuth {
   static async handleCallback(code: string, userId: string): Promise<LinkedInOAuthResponse> {
     try {
       // Use Firebase function to exchange code for access token (avoids CORS)
-      const response = await fetch('https://exchangelinkedincode-zq4takmina-uc.a.run.app', {
+      const response = await fetch(import.meta.env.VITE_LINKEDIN_OAUTH_FUNCTION_URL || 'https://exchangelinkedincode-zq4takmina-uc.a.run.app', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

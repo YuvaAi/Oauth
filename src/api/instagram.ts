@@ -79,6 +79,33 @@ export async function publishToInstagram(
     console.log('Image URL:', imageUrl);
     console.log('Media Files:', mediaFiles?.length || 0);
 
+    // Step 0: Check permissions before attempting to publish
+    console.log('🔍 Checking Instagram permissions...');
+    const permissionCheck = await checkInstagramPermissions(accessToken);
+    
+    if (!permissionCheck.success) {
+      console.error('❌ Instagram permission check failed:', permissionCheck.error);
+      return {
+        success: false,
+        error: `Permission check failed: ${permissionCheck.error}`
+      };
+    }
+
+    if (permissionCheck.missingPermissions && permissionCheck.missingPermissions.length > 0) {
+      console.warn('⚠️ Missing Instagram permissions:', permissionCheck.missingPermissions);
+      
+      // Check if instagram_content_publish is missing
+      if (permissionCheck.missingPermissions.includes('instagram_content_publish')) {
+        return {
+          success: false,
+          error: 'Instagram Content Publish permission is required but not granted. This permission requires Facebook App Review. Please contact your administrator to submit your app for review with the instagram_content_publish permission.'
+        };
+      }
+      
+      // For other missing permissions, warn but continue
+      console.warn('⚠️ Some permissions are missing, but attempting to publish anyway...');
+    }
+
     // Validate that we have either an image URL or media files
     if (!imageUrl && (!mediaFiles || mediaFiles.length === 0)) {
       console.error('❌ No image URL or media files provided for Instagram post');
@@ -203,9 +230,35 @@ export async function publishToInstagram(
 
     if (!publishResponse.ok) {
       console.error('❌ Instagram publishing failed:', publishResult);
+      
+      // Enhanced error handling for specific Instagram API errors
+      const errorMessage = publishResult.error?.message || 'Failed to publish Instagram media';
+      
+      if (errorMessage.includes('instagram_content_publish')) {
+        return {
+          success: false,
+          error: 'Instagram Content Publish permission is required. This permission requires Facebook App Review. Please contact your administrator to submit your app for review with the instagram_content_publish permission.'
+        };
+      } else if (errorMessage.includes('(#10)')) {
+        return {
+          success: false,
+          error: 'Instagram API Error: This permission requires Facebook App Review. Your app needs to be approved by Facebook to publish content to Instagram. Please contact your administrator.'
+        };
+      } else if (errorMessage.includes('Invalid OAuth')) {
+        return {
+          success: false,
+          error: 'Invalid or expired access token. Please re-authenticate with Facebook to get a fresh token.'
+        };
+      } else if (errorMessage.includes('User not authorized')) {
+        return {
+          success: false,
+          error: 'Your Instagram account is not authorized for this app. Please ensure you have the correct Instagram Business Account connected.'
+        };
+      }
+      
       return {
         success: false,
-        error: publishResult.error?.message || 'Failed to publish Instagram media'
+        error: errorMessage
       };
     }
 
