@@ -52,7 +52,7 @@ Requirements for hashtags:
 - Focus on hashtags that drive engagement
 
 Requirements for keywords:
-- SEO and interest-based targeting keywords
+- Interest-based targeting keywords
 - Mix of broad and specific terms
 - Include demographic and psychographic keywords
 - Focus on high-intent keywords for the campaign goal

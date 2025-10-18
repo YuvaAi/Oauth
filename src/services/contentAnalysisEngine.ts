@@ -48,7 +48,7 @@ export interface TechnicalValidation {
     ogTags: Record<string, string>;
     twitterTags: Record<string, string>;
   };
-  seoElements: {
+  contentElements: {
     headingStructure: number;
     imageAltTags: number;
     internalLinking: number;
@@ -202,12 +202,12 @@ export class ContentAnalysisEngine {
 
     const structuredData = this.validateStructuredData(doc);
     const metaTags = this.extractMetaTags(doc);
-    const seoElements = this.validateSEOElements(doc);
+    const contentElements = this.validateContentElements(doc);
 
     return {
       structuredData,
       metaTags,
-      seoElements
+      contentElements
     };
   }
 
@@ -547,7 +547,7 @@ export class ContentAnalysisEngine {
     };
   }
 
-  private validateSEOElements(doc: Document): any {
+  private validateContentElements(doc: Document): any {
     const headings = Array.from(doc.querySelectorAll('h1, h2, h3, h4, h5, h6'));
     const images = Array.from(doc.querySelectorAll('img'));
     const links = Array.from(doc.querySelectorAll('a[href]'));
@@ -670,7 +670,7 @@ export class ContentAnalysisEngine {
     // Weighted scoring system
     const semanticScore = (semantic.keywords.reduce((acc, kw) => acc + kw.relevance, 0) / semantic.keywords.length) * 100;
     const qualityScore = (quality.contentDepth + quality.clarityScore + quality.comprehensiveness) / 3;
-    const technicalScore = (technical.structuredData.quality + technical.seoElements.headingStructure + technical.seoElements.imageAltTags) / 3;
+    const technicalScore = (technical.structuredData.quality + technical.contentElements.headingStructure + technical.contentElements.imageAltTags) / 3;
     const authorityScore = (authority.eEATFactors.experience + authority.eEATFactors.expertise + authority.eEATFactors.authoritativeness + authority.eEATFactors.trustworthiness) / 4;
 
     // Weighted average
@@ -709,7 +709,7 @@ export class ContentAnalysisEngine {
     if (!technical.structuredData.present) {
       recommendations.push('Implement structured data markup (Schema.org) to help AI systems understand your content');
     }
-    if (technical.seoElements.headingStructure < 70) {
+    if (technical.contentElements.headingStructure < 70) {
       recommendations.push('Improve heading structure with proper H1-H6 hierarchy');
     }
 

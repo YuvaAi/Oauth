@@ -55,7 +55,7 @@ const ContentPromptBar: React.FC = () => {
 
   const generateKeywords = async (content: string) => {
     try {
-      // Extract key terms from content for SEO and discoverability
+      // Extract key terms from content for discoverability
       const words = content.toLowerCase().split(' ').filter(word => word.length > 3);
       const commonKeywords = ['marketing', 'business', 'growth', 'strategy', 'digital', 'content', 'social', 'engagement'];
       const uniqueKeywords = [...new Set([...words.slice(0, 5), ...commonKeywords])].slice(0, 8);
