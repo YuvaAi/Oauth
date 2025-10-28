@@ -9,11 +9,15 @@ import OAuthCallback from './components/OAuthCallback';
 import PrivateRoute from './components/PrivateRoute';
 
 // Lazy load heavy components
+const LandingPage = lazy(() => import('./components/LandingPage'));
 const Dashboard = lazy(() => import('./components/Dashboard'));
 const FacebookContent = lazy(() => import('./components/FacebookContent'));
 const FacebookAdGenerator = lazy(() => import('./components/FacebookAdGenerator'));
 const CredentialVault = lazy(() => import('./components/CredentialVault'));
 const AuthDebugger = lazy(() => import('./components/AuthDebugger'));
+const Analytics = lazy(() => import('./components/Analytics'));
+const History = lazy(() => import('./components/History'));
+const SEO = lazy(() => import('./components/SEO'));
 
 // Loading component for lazy-loaded routes
 const LoadingSpinner = () => (
@@ -32,6 +36,11 @@ function App() {
         <ContentGeneratorProvider>
           <Router>
             <Routes>
+            <Route path="/" element={
+              <Suspense fallback={<LoadingSpinner />}>
+                <LandingPage />
+              </Suspense>
+            } />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
           <Route 
@@ -108,7 +117,36 @@ function App() {
               </PrivateRoute>
             } 
           />
-            <Route path="/" element={<Navigate to="/login" />} />
+          <Route 
+            path="/analytics" 
+            element={
+              <PrivateRoute>
+                <Suspense fallback={<LoadingSpinner />}>
+                  <Analytics />
+                </Suspense>
+              </PrivateRoute>
+            } 
+          />
+          <Route 
+            path="/history" 
+            element={
+              <PrivateRoute>
+                <Suspense fallback={<LoadingSpinner />}>
+                  <History />
+                </Suspense>
+              </PrivateRoute>
+            } 
+          />
+          <Route 
+            path="/seo" 
+            element={
+              <PrivateRoute>
+                <Suspense fallback={<LoadingSpinner />}>
+                  <SEO />
+                </Suspense>
+              </PrivateRoute>
+            } 
+          />
             </Routes>
           </Router>
         </ContentGeneratorProvider>

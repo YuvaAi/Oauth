@@ -4,7 +4,6 @@ import { LogOut, BarChart3, Settings, Mail, Facebook, Linkedin, Shield, Target, 
 import AnalyticsTab from './AnalyticsTab';
 import SocialMediaDebugger from './SocialMediaDebugger';
 import HistoryTab from './HistoryTab';
-import ServiceLogos from './ServiceLogos';
 import CredentialVault from './CredentialVault';
 import OAuthSidebar from './OAuthSidebar';
 import FacebookAdGenerator from './FacebookAdGenerator';
@@ -156,12 +155,7 @@ const Dashboard: React.FC = () => {
 
                  <div className="space-y-6 sm:space-y-8">
 
-                   {/* Service Partners Section */}
-                   <div className="mt-6 sm:mt-8">
-                     <div className="bg-white dark:bg-gray-900 rounded-xl py-4 transition-colors duration-300">
-                       <ServiceLogos />
-                     </div>
-                   </div>
+                   {/* Service Partners Section removed as requested */}
                  </div>
           </>
         )}

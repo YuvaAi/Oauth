@@ -27,7 +27,8 @@ export async function publishToLinkedIn(
   linkedInPageId: string,
   accessToken: string,
   mediaFiles?: File[],
-  isOrganizationPage: boolean = false
+  isOrganizationPage: boolean = false,
+  imageUrl?: string
 ): Promise<LinkedInPostResult> {
   try {
     console.log('🔗 Starting LinkedIn posting process...');
@@ -35,17 +36,28 @@ export async function publishToLinkedIn(
     console.log('Is Organization Page:', isOrganizationPage);
     console.log('Content length:', content.length);
     console.log('Media Files:', mediaFiles?.length || 0);
+    console.log('Image URL:', imageUrl);
 
-    // If media files are provided, we would need to upload them first
-    // For now, LinkedIn API v2 has limited media support, so we'll focus on text posts
+    // Process media files if provided
+    let processedMediaFiles = null;
     if (mediaFiles && mediaFiles.length > 0) {
-      console.warn('⚠️ LinkedIn media upload not implemented yet. Publishing text-only post.');
+      console.log('📸 Processing media files for LinkedIn...');
+      // Convert File objects to a format that can be sent to the backend
+      // For now, we'll just pass the file information
+      processedMediaFiles = mediaFiles.map(file => ({
+        name: file.name,
+        type: file.type,
+        size: file.size
+      }));
+      console.log('📸 Processed media files:', processedMediaFiles);
     }
 
     console.log('📤 Publishing to LinkedIn via backend function:', {
       content: content.substring(0, 100) + '...',
       linkedInPageId,
-      hasAccessToken: !!accessToken
+      hasAccessToken: !!accessToken,
+      hasImageUrl: !!imageUrl,
+      mediaFilesCount: processedMediaFiles?.length || 0
     });
 
     // Use backend Firebase function to avoid CORS issues
@@ -58,7 +70,9 @@ export async function publishToLinkedIn(
         content,
         linkedInPageId,
         accessToken,
-        isOrganizationPage
+        isOrganizationPage,
+        imageUrl,
+        mediaFiles: processedMediaFiles
       })
     });
 

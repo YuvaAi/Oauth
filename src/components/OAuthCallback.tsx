@@ -6,13 +6,18 @@ import { CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 
 const OAuthCallback: React.FC = () => {
   const { platform } = useParams<{ platform: string }>();
-  const { currentUser } = useAuth();
+  const { currentUser, loading } = useAuth();
   const navigate = useNavigate();
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
   const [message, setMessage] = useState('');
 
   useEffect(() => {
     const handleCallback = async () => {
+      // Wait for auth to finish loading before checking user
+      if (loading) {
+        return;
+      }
+
       if (!currentUser) {
         setStatus('error');
         setMessage('User not authenticated. Please log in first.');
@@ -81,7 +86,7 @@ const OAuthCallback: React.FC = () => {
     };
 
     handleCallback();
-  }, [currentUser, platform, navigate]);
+  }, [currentUser, loading, platform, navigate]);
 
   const getStatusIcon = () => {
     switch (status) {
@@ -113,7 +118,7 @@ const OAuthCallback: React.FC = () => {
         </div>
         
         <h1 className={`text-2xl font-bold mb-4 ${getStatusColor()}`}>
-          {status === 'loading' && 'Connecting...'}
+          {status === 'loading' && (loading ? 'Authenticating...' : 'Connecting...')}
           {status === 'success' && 'Success!'}
           {status === 'error' && 'Connection Failed'}
         </h1>

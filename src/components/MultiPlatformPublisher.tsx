@@ -205,12 +205,22 @@ const MultiPlatformPublisher: React.FC<MultiPlatformPublisherProps> = ({
           const linkedInPageId = selectedLinkedInPage?.pageId || credentials.linkedInPageId || credentials.linkedInUserId || '';
           const isOrganizationPage = selectedLinkedInPage?.isOrganization || credentials.hasOrganizationPages || false;
           
+          console.log('🔗 LinkedIn posting details:', {
+            linkedInPageId,
+            isOrganizationPage,
+            selectedPage: selectedLinkedInPage,
+            hasOrganizationPages: credentials.hasOrganizationPages,
+            imageUrl,
+            mediaFilesCount: mediaFiles?.length || 0
+          });
+          
           result = await publishToLinkedIn(
             content,
             linkedInPageId,
             credentials.accessToken,
             mediaFiles,
-            isOrganizationPage
+            isOrganizationPage,
+            imageUrl
           );
           break;
         default:
